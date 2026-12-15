@@ -9,6 +9,29 @@
 header{padding:20px clamp(16px,4vw,54px);display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #24334c;background:#08111dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}h1{font-size:23px;letter-spacing:.2px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.brand{display:flex;align-items:center;gap:12px}.logo{height:42px;width:42px;border-radius:13px;background:linear-gradient(145deg,#70e3c4,#4789ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #4dbaa344}.live{border:1px solid #2e705f;background:#102d2a;color:var(--mint);border-radius:30px;padding:7px 12px;font-size:11px;white-space:nowrap}
 main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,.8fr);gap:18px;align-items:start}.stack{display:grid;gap:18px}.card{background:linear-gradient(145deg,#17243aee,#101a2bee);border:1px solid var(--line);border-radius:17px;box-shadow:0 16px 45px #0003;overflow:hidden}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid #263650}.cardhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.camera-pad{padding:13px}.screen{position:relative;aspect-ratio:16/9;background:#030813;border-radius:12px;overflow:hidden;display:grid;place-items:center;border:1px solid #202d43}video,.overlay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.overlay{pointer-events:none;object-fit:cover}.video-mirror{transform:scaleX(-1)}.video-normal{transform:none}.placeholder{max-width:340px;text-align:center;padding:20px;color:var(--muted)}.placeholder strong{display:block;font-size:18px;color:var(--text);margin-bottom:5px}.screen-hud{position:absolute;left:12px;top:10px;z-index:2;display:flex;gap:7px;flex-wrap:wrap;pointer-events:none}.hud{font-size:10px;color:#e7f2ff;background:#07101dcc;border:1px solid #394d69;border-radius:30px;padding:4px 8px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,select,input{font:inherit}button{border:1px solid #344761;background:#21314c;color:var(--text);padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}button.primary{background:var(--mint);border-color:var(--mint);color:#08251f}button.danger{background:#512b3a;border-color:#784052}button.soft{background:#17243a}.status{min-height:36px;padding:10px 3px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.section{padding:15px 17px;border-top:1px solid #263650}.section:first-of-type{border-top:0}.section h3{font-size:13px;margin:0 0 11px}.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted)}select{width:100%;background:#0d1728;color:var(--text);border:1px solid #344761;border-radius:8px;padding:9px;min-width:0}input[type=range]{width:100%;accent-color:var(--mint)}.range-row{display:flex;align-items:center;gap:8px}.range-row button{padding:5px 8px;font-size:11px;flex:0 0 auto}.range-row output{font-size:11px;color:var(--mint);min-width:36px;text-align:right}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 15px}.toggle{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#dce8fa;padding:5px 0;font-size:12px}.toggle input{accent-color:var(--mint);width:17px;height:17px}.stats{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#0c1627;border:1px solid #273851;border-radius:11px;padding:11px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{font-size:23px;display:block;margin-top:2px;line-height:1.2}.stat small{color:#8093b0;font-size:10px}.gesture-now{margin:0 14px 14px;background:linear-gradient(100deg,#10352f,#172743);border:1px solid #30665e;border-radius:12px;padding:12px}.gesture-now small{font-size:10px;letter-spacing:.1em;color:#a9c6c1;text-transform:uppercase}.gesture-now strong{font-size:20px;display:block;margin-top:2px}.gesture-now p{color:#bed0e7;font-size:11px;margin:2px 0 0}.gesture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.gesture-chip{background:#0d1728;border:1px solid #293b55;border-radius:9px;padding:8px;font-size:11px;color:#d8e5f6}.gesture-chip b{font-size:16px;margin-right:5px}.mini-note{font-size:11px;color:var(--muted);margin:10px 0 0}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.thumb{background:#0b1423;border:1px solid #263650;border-radius:9px;overflow:hidden}.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.thumb a{display:block;text-align:center;color:var(--mint);font-size:10px;padding:5px;text-decoration:none}.empty{color:var(--muted);font-size:12px;padding:8px 0}.progress{height:4px;border-radius:10px;background:#24344b;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:var(--mint)}.footnote{max-width:1440px;margin:0 auto 28px;padding:0 20px;color:#8598b5;font-size:11px}
 @media(max-width:980px){main{grid-template-columns:1fr}.sidecol{grid-row:2}}@media(max-width:600px){header{align-items:flex-start;flex-direction:column;padding:13px}.brand{gap:9px}h1{font-size:19px}main{padding:0 9px 24px;margin:12px auto;gap:12px}.stack{gap:12px}.card{border-radius:13px}.cardhead{padding:12px}.camera-pad{padding:9px}.screen{aspect-ratio:3/4;max-height:68vh}.controls{gap:6px}.controls button{flex:1 1 calc(50% - 6px);min-height:42px;padding:9px 7px;font-size:12px}.settings-grid{grid-template-columns:1fr 1fr;gap:9px}.section{padding:12px}.switches{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:7px}.stat{padding:9px}.stat b{font-size:20px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gesture-now{margin:0 9px 10px}}
+
+/* MULTI-PERSON CAMERA ROOM */
+.room-intro{padding:13px 17px 0;color:var(--muted);font-size:12px}
+.room-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 17px}
+.room-form .field input{width:100%;min-width:0;background:#0d1728;color:var(--text);border:1px solid #344761;border-radius:8px;padding:10px;outline:none}
+.room-form .field input:focus{border-color:var(--mint);box-shadow:0 0 0 2px #70e3c422}
+.room-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 17px 12px}
+.room-actions button{min-height:42px}
+.room-state{margin:0 17px 13px;padding:10px 12px;border:1px solid #2b405d;background:#0c1728;border-radius:10px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.room-code-box{display:none;align-items:center;gap:9px;margin:0 17px 12px;padding:11px 12px;border:1px dashed #4a806f;border-radius:10px;background:#102720}
+.room-code-box.show{display:flex}
+.room-code{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--mint);overflow-wrap:anywhere}
+.room-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.room-roster{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 13px}
+.room-person{border:1px solid #30445f;background:#0d192b;border-radius:30px;padding:5px 10px;font-size:11px;color:#dce8fa}
+.room-person.host{border-color:#3d7866;color:var(--mint)}
+.room-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:0 17px 16px}
+.room-tile{position:relative;min-width:0;aspect-ratio:4/3;background:#050b15;border:1px solid #31435e;border-radius:11px;overflow:hidden}
+.room-tile video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.room-tile .tile-name{position:absolute;left:7px;right:7px;bottom:7px;padding:4px 7px;border-radius:7px;background:#050b15d9;color:#fff;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+.room-footer{padding:0 17px 15px;color:#8799b4;font-size:10px;line-height:1.45}
+@media(max-width:600px){.room-form{grid-template-columns:1fr;padding:12px}.room-actions{padding:0 12px 10px}.room-state,.room-code-box{margin-left:12px;margin-right:12px}.room-roster{padding:0 12px 10px}.room-tiles{padding:0 12px 13px;gap:7px}.room-intro,.room-footer{padding-left:12px;padding-right:12px}.room-code{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -22,6 +45,28 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   <div class="status" id="status">Sẵn sàng. Trên điện thoại hãy mở trang HTTPS bằng Chrome, sau đó cấp quyền camera.</div>
  </div>
 </section>
+
+<section class="card" id="roomCard">
+ <div class="cardhead"><h2>👥 PHÒNG CAMERA NHIỀU NGƯỜI</h2><span class="muted" id="roomCount" style="font-size:11px">Chưa vào phòng</span></div>
+ <div class="room-intro">Tạo phòng riêng, gửi mã mời để bạn bè tham gia. Camera sau được ưu tiên; mọi người có thể nhìn thấy và trò chuyện bằng micro.</div>
+ <div class="room-form">
+  <div class="field"><label for="roomName">Tên hiển thị</label><input id="roomName" maxlength="18" autocomplete="nickname" placeholder="Tên của bạn"></div>
+  <div class="field"><label for="roomCodeInput">Mã phòng</label><input id="roomCodeInput" maxlength="32" autocapitalize="characters" placeholder="Ví dụ: CAM-ABC23"></div>
+ </div>
+ <div class="room-actions">
+  <button class="primary" id="createRoomBtn">＋ Tạo phòng</button>
+  <button id="joinRoomBtn">↪ Tham gia</button>
+  <button class="soft" id="copyRoomBtn" disabled>🔗 Sao chép lời mời</button>
+  <button class="soft" id="micRoomBtn" disabled>🎙 Tắt micro</button>
+  <button class="danger" id="leaveRoomBtn" disabled>Rời phòng</button>
+ </div>
+ <div class="room-code-box" id="roomCodeBox"><div style="min-width:0;flex:1"><div class="room-meta">MÃ PHÒNG CỦA BẠN</div><div class="room-code" id="roomCodeText">—</div></div><button id="copyCodeBtn" type="button">Sao chép mã</button></div>
+ <div class="room-state" id="roomStatus" role="status" aria-live="polite">Chưa kết nối. Hãy tạo phòng hoặc nhập mã phòng để tham gia.</div>
+ <div class="room-roster" id="roomRoster"></div>
+ <div class="room-tiles" id="roomTiles"><div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div></div>
+ <div class="room-footer">Bản đầu hỗ trợ tối đa 4 người mỗi phòng. Âm thanh và hình ảnh truyền trực tiếp giữa các thiết bị qua kết nối ngang hàng; dịch vụ tín hiệu chỉ giúp các thiết bị tìm thấy nhau. Không lưu video lên máy chủ. Người tạo phòng cần giữ trang mở. Một số mạng có thể chặn kết nối trực tiếp.</div>
+</section>
+
 <section class="card">
  <div class="cardhead"><h2>🎛️ BỘ ĐIỀU KHIỂN CAMERA</h2><span class="muted" style="font-size:11px">Thay đổi ngay khi đang xem</span></div>
  <div class="section"><div class="settings-grid">
@@ -82,7 +127,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  'use strict';
  const $=id=>document.getElementById(id);
  const video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');
- let stream=null,cameraFacing='user',faceModel=null,handModel=null,cameraOn=false,aiReady=false,loading=false,aiLoadToken=0,raf=0,lastVideoTime=-1,fps=0,freeze=false,fpsFrames=0,fpsWindowAt=performance.now(),frozenAIAt=0;
+ let stream=null,cameraFacing='environment',faceModel=null,handModel=null,cameraOn=false,aiReady=false,loading=false,aiLoadToken=0,raf=0,lastVideoTime=-1,fps=0,freeze=false,fpsFrames=0,fpsWindowAt=performance.now(),frozenAIAt=0;
  let mediaRecorder=null,recorded=[],recording=false,recordCanvas=null,recordCtx=null,recordStream=null,recordRenderRaf=0,photoCount=0,likes=0,hearts=0,blinkCount=0,wasBlink=false;
  let candidate=null,candidateFrames=0,lastAction='',lastActionAt=0,pointerMode=false,swipeTrail=[],lastSwipeAt=0,zoomLevel=1,pinchZoomActive=false,lastToast='',toastUntil=0,timerBusy=false;
  const FILTERS=['none','vivid','mono','sepia','cool','warm','soft','dream'];
@@ -125,6 +170,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  }
  async function start(){if(cameraOn||loading)return;$('startBtn').disabled=true;try{say('Đang xin quyền truy cập webcam…');await openCamera();if(aiReady){lastVideoTime=-1;loop();}else{await loadAI();}}catch(e){console.error(e);say(camError(e));$('startBtn').disabled=false;}}
  function stop(){
+  if(roomPeer)leaveRoom('Bạn đã tắt camera nên đã rời phòng.');
   if(recording)stopRecording();
   aiLoadToken++;loading=false;cancelAnimationFrame(raf);cancelAnimationFrame(recordRenderRaf);
   if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.pause();video.srcObject=null;
@@ -288,9 +334,265 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  async function restartCamera(reason){
   if(recording)stopRecording();cancelAnimationFrame(raf);
   if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.pause();video.srcObject=null;cameraOn=false;
-  try{await openCamera();lastVideoTime=-1;if(aiReady)loop();say(reason);}
+  try{await openCamera();lastVideoTime=-1;if(aiReady)loop();if(roomPeer&&roomJoined)await refreshRoomMedia();say(reason);}
   catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;setCameraOffUI();$('hudCam').textContent='CAM: ERROR';say(camError(e));}
  }
+
+ // ===== PHÒNG CAMERA NHIỀU NGƯỜI (WebRTC qua PeerJS) =====
+ const ROOM_MAX=4;
+ let roomPeer=null,roomRole='',roomCode='',roomName='',roomControl=null,roomMicStream=null,roomMediaStream=null,roomJoined=false,roomMuted=false;
+ const roomMembers=new Map(),roomControls=new Map(),roomCalls=new Map(),roomRemoteStreams=new Map();
+ let peerJsLoading=null;
+ const roomSay=t=>{const el=$('roomStatus');if(el)el.textContent=t;};
+ const cleanRoomName=()=>String($('roomName').value||'').trim().slice(0,18)||'Khách';
+ const makeRoomCode=()=> 'CAM-'+Array.from(crypto.getRandomValues(new Uint8Array(5))).map(v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('');
+ function loadPeerLibrary(){
+  if(window.Peer)return Promise.resolve(window.Peer);
+  if(peerJsLoading)return peerJsLoading;
+  peerJsLoading=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js';
+   script.async=true;
+   script.onload=()=>window.Peer?resolve(window.Peer):reject(new Error('Thư viện kết nối phòng không tải được.'));
+   script.onerror=()=>reject(new Error('Không tải được thư viện phòng. Hãy kiểm tra Internet rồi thử lại.'));
+   document.head.appendChild(script);
+  });
+  return peerJsLoading;
+ }
+ function setRoomButtons(active){
+  $('createRoomBtn').disabled=active;$('joinRoomBtn').disabled=active;
+  $('leaveRoomBtn').disabled=!active;$('copyRoomBtn').disabled=!active;
+  $('micRoomBtn').disabled=!active||!roomMicStream;
+  $('roomName').disabled=active;$('roomCodeInput').disabled=active;
+ }
+ async function ensureRoomMedia(){
+  if(!cameraOn){
+   roomSay('Đang mở camera sau…');
+   cameraFacing='environment';$('cameraSelect').value='';
+   await openCamera();
+   $('startBtn').disabled=true;
+   if(aiReady){lastVideoTime=-1;loop();}else{loadAI();}
+  }else{
+   const currentFacing=stream?.getVideoTracks?.()[0]?.getSettings?.().facingMode;
+   if(currentFacing==='user'){
+    cameraFacing='environment';$('cameraSelect').value='';
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=null;video.pause();video.srcObject=null;cameraOn=false;
+    await openCamera();
+    if(aiReady){lastVideoTime=-1;loop();}else{loadAI();}
+   }
+  }
+  if(!stream||!stream.getVideoTracks().some(t=>t.readyState==='live'))throw new Error('Không có luồng camera đang hoạt động.');
+  if(!roomMicStream){
+   try{roomMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});}
+   catch(e){roomMicStream=null;roomSay('Camera đã bật; micro chưa được cấp quyền. Bạn vẫn có thể tham gia bằng hình ảnh.');}
+  }
+  const tracks=[...stream.getVideoTracks()];
+  if(roomMicStream)tracks.push(...roomMicStream.getAudioTracks());
+  roomMediaStream=new MediaStream(tracks);
+  $('roomTiles').innerHTML='';
+  addRoomTile('local',roomName||cleanRoomName(),roomMediaStream,true);
+  $('micRoomBtn').textContent=roomMicStream?(roomMuted?'🔇 Bật micro':'🎙 Tắt micro'):'🎙 Không có micro';
+ }
+ function addRoomTile(id,name,media,isLocal=false){
+  const old=[...$('roomTiles').children].find(el=>el.dataset.peer===id);if(old)old.remove();
+  const tile=document.createElement('div');tile.className='room-tile';tile.dataset.peer=id;
+  const v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=isLocal;v.srcObject=media;
+  const n=document.createElement('div');n.className='tile-name';n.textContent=isLocal?String(name)+' · Bạn':String(name);
+  tile.append(v,n);$('roomTiles').append(tile);
+  const p=v.play();if(p&&p.catch)p.catch(()=>{n.textContent+=' · Chạm để phát';tile.addEventListener('click',()=>v.play().catch(()=>{}),{once:true});});
+ }
+ function removeRoomTile(id){
+  const el=[...$('roomTiles').children].find(node=>node.dataset.peer===id);if(el)el.remove();
+  roomRemoteStreams.delete(id);
+ }
+ function renderRoomRoster(){
+  const list=$('roomRoster');list.innerHTML='';
+  [...roomMembers.values()].forEach(m=>{const el=document.createElement('span');el.className='room-person'+(m.host?' host':'');el.textContent=(m.host?'★ ':'• ')+m.name+(m.id===roomPeer?.id?' (Bạn)':'');list.append(el);});
+  $('roomCount').textContent=roomMembers.size?roomMembers.size+'/'+ROOM_MAX+' người':'Chưa vào phòng';
+ }
+ function sendControl(conn,data){try{if(conn&&conn.open)conn.send(data);}catch(e){console.warn('room control send',e);}}
+ function broadcastHost(data,exceptId=''){roomControls.forEach((conn,id)=>{if(id!==exceptId)sendControl(conn,data);});}
+ function addMember(m){if(!m||!m.id)return;roomMembers.set(m.id,{id:m.id,name:String(m.name||'Khách').slice(0,18),host:!!m.host});renderRoomRoster();}
+ function startRoomCall(member,force=false){
+  if(!roomPeer||!roomMediaStream||!member?.id||member.id===roomPeer.id)return;
+  if(!force&&roomPeer.id.localeCompare(member.id)>=0)return;
+  const existing=roomCalls.get(member.id);if(existing&&!force)return;
+  try{
+   if(existing){try{existing.close();}catch(e){}roomCalls.delete(member.id);}
+   const call=roomPeer.call(member.id,roomMediaStream,{metadata:{name:roomName}});
+   if(!call)return;
+   roomCalls.set(member.id,call);
+   call.on('stream',remote=>{roomRemoteStreams.set(member.id,remote);const m=roomMembers.get(member.id);addRoomTile(member.id,m?.name||'Thành viên',remote,false);});
+   call.on('close',()=>{if(roomCalls.get(member.id)===call)roomCalls.delete(member.id);removeRoomTile(member.id);});
+   call.on('error',e=>{console.warn('media call',e);roomSay('Một kết nối video bị gián đoạn. Hãy kiểm tra mạng của hai thiết bị.');});
+  }catch(e){console.warn(e);roomSay('Không thể bắt đầu kết nối video: '+e.message);}
+ }
+ function handleIncomingRoomCall(call){
+  if(!roomMediaStream){try{call.close();}catch(e){}return;}
+  call.answer(roomMediaStream);roomCalls.set(call.peer,call);
+  call.on('stream',remote=>{roomRemoteStreams.set(call.peer,remote);const m=roomMembers.get(call.peer);addRoomTile(call.peer,m?.name||call.metadata?.name||'Thành viên',remote,false);});
+  call.on('close',()=>{if(roomCalls.get(call.peer)===call)roomCalls.delete(call.peer);removeRoomTile(call.peer);});
+  call.on('error',e=>{console.warn('incoming room call',e);});
+ }
+ function handleHostConnection(conn){
+  roomControls.set(conn.peer,conn);
+  conn.on('data',data=>{
+   if(!data||typeof data!=='object')return;
+   if(data.type==='join'){
+    if(roomMembers.size>=ROOM_MAX&&!roomMembers.has(conn.peer)){sendControl(conn,{type:'room-full'});conn.close();return;}
+    const member={id:conn.peer,name:String(data.name||'Khách').slice(0,18),host:false};
+    addMember(member);
+    sendControl(conn,{type:'welcome',members:[...roomMembers.values()],hostId:roomPeer.id,roomCode});
+    broadcastHost({type:'member-joined',member},conn.peer);
+    if(roomPeer.id.localeCompare(member.id)<0)startRoomCall(member);
+    roomSay(roomMembers.size+'/'+ROOM_MAX+' người trong phòng. Đã có người tham gia.');
+   }else if(data.type==='leave'){removeRoomMember(conn.peer);}
+  });
+  conn.on('close',()=>removeRoomMember(conn.peer));
+  conn.on('error',()=>removeRoomMember(conn.peer));
+ }
+ function removeRoomMember(id){
+  if(!roomMembers.has(id))return;
+  roomMembers.delete(id);roomControls.delete(id);
+  const call=roomCalls.get(id);if(call){try{call.close();}catch(e){}roomCalls.delete(id);}
+  removeRoomTile(id);renderRoomRoster();
+  if(roomRole==='host')broadcastHost({type:'member-left',id});
+ }
+ function configureRoomPeer(p){
+  p.on('connection',conn=>{if(roomRole==='host')handleHostConnection(conn);});
+  p.on('call',handleIncomingRoomCall);
+  p.on('error',e=>{
+   console.warn('PeerJS room error',e);
+   if(e.type==='network'||e.type==='server-error'||e.type==='socket-error')roomSay('Máy chủ tín hiệu đang mất kết nối. Kiểm tra Internet rồi thử lại.');
+   else if(e.type==='peer-unavailable')roomSay('Không tìm thấy phòng. Kiểm tra lại mã hoặc yêu cầu chủ phòng tạo phòng mới.');
+  });
+ }
+ function waitForPeerOpen(p,ms=18000){
+  return new Promise((resolve,reject)=>{
+   let done=false;const timer=setTimeout(()=>finish(new Error('Hết thời gian kết nối tới máy chủ phòng.')),ms);
+   const finish=(err,value)=>{if(done)return;done=true;clearTimeout(timer);err?reject(err):resolve(value);};
+   p.on('open',id=>finish(null,id));
+   p.on('error',e=>{if(!p.open)finish(e);});
+  });
+ }
+ function waitForConnectionOpen(conn,ms=18000){
+  return new Promise((resolve,reject)=>{
+   let done=false;const timer=setTimeout(()=>finish(new Error('Không tìm thấy phòng. Hãy kiểm tra mã phòng và thử lại.')),ms);
+   const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);err?reject(err):resolve();};
+   conn.on('open',()=>finish());conn.on('error',e=>finish(e));
+  });
+ }
+ async function createRoom(){
+  if(roomPeer)return;
+  $('createRoomBtn').disabled=true;$('joinRoomBtn').disabled=true;
+  try{
+   roomName=cleanRoomName();$('roomName').value=roomName;
+   await ensureRoomMedia();await loadPeerLibrary();
+   roomRole='host';roomSay('Đang tạo phòng riêng…');
+   let opened=false,lastError=null;
+   for(let attempt=0;attempt<4&&!opened;attempt++){
+    roomCode=makeRoomCode();
+    const p=new window.Peer(roomCode,{debug:0});roomPeer=p;configureRoomPeer(p);
+    try{await waitForPeerOpen(p);opened=true;}
+    catch(e){lastError=e;try{p.destroy();}catch(x){}roomPeer=null;if(e.type!=='unavailable-id')throw e;}
+   }
+   if(!opened)throw lastError||new Error('Không tạo được mã phòng.');
+   roomMembers.clear();addMember({id:roomPeer.id,name:roomName,host:true});roomJoined=true;
+   $('roomCodeInput').value=roomCode;$('roomCodeText').textContent=roomCode;$('roomCodeBox').classList.add('show');
+   setRoomButtons(true);roomSay('Phòng đã sẵn sàng. Gửi mã hoặc liên kết mời cho bạn bè.');
+   const u=new URL(location.href);u.searchParams.set('room',roomCode);$('copyRoomBtn').dataset.invite=u.toString();
+  }catch(e){
+   console.error(e);roomSay('Không tạo được phòng: '+(e.message||e));
+   roomRole='';try{roomPeer?.destroy();}catch(x){}roomPeer=null;roomJoined=false;
+   if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
+   roomMediaStream=null;setRoomButtons(false);
+  }
+ }
+ async function joinRoom(){
+  if(roomPeer)return;
+  const code=String($('roomCodeInput').value||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!/^CAM-[A-Z0-9]{5}$/.test(code)){roomSay('Mã phòng chưa đúng định dạng. Hãy nhập mã CAM-xxxxx.');return;}
+  $('createRoomBtn').disabled=true;$('joinRoomBtn').disabled=true;
+  try{
+   roomName=cleanRoomName();$('roomName').value=roomName;roomCode=code;
+   await ensureRoomMedia();await loadPeerLibrary();roomRole='guest';roomSay('Đang kết nối tới phòng '+code+'…');
+   const p=new window.Peer(undefined,{debug:0});roomPeer=p;configureRoomPeer(p);await waitForPeerOpen(p);
+   const conn=roomPeer.connect(code,{reliable:true,metadata:{name:roomName}});roomControl=conn;
+   conn.on('data',data=>{
+    if(!data||typeof data!=='object')return;
+    if(data.type==='welcome'){
+     roomMembers.clear();(data.members||[]).forEach(addMember);roomJoined=true;
+     $('roomCodeText').textContent=code;$('roomCodeBox').classList.add('show');setRoomButtons(true);
+     const u=new URL(location.href);u.searchParams.set('room',code);$('copyRoomBtn').dataset.invite=u.toString();
+     [...roomMembers.values()].forEach(m=>startRoomCall(m));
+     roomSay('Đã vào phòng '+code+'. Có '+roomMembers.size+'/'+ROOM_MAX+' người.');
+    }else if(data.type==='member-joined'){
+     addMember(data.member);startRoomCall(data.member);roomSay(data.member.name+' đã tham gia phòng.');
+    }else if(data.type==='member-left'){
+     const old=roomMembers.get(data.id);removeRoomMember(data.id);roomSay((old?.name||'Một thành viên')+' đã rời phòng.');
+    }else if(data.type==='room-full'){
+     roomSay('Phòng đã đủ người. Hãy xin mã của một phòng khác.');leaveRoom('',true);
+    }else if(data.type==='room-closed'){
+     roomSay('Chủ phòng đã đóng phòng.');leaveRoom('',true);
+    }
+   });
+   conn.on('close',()=>{if(roomRole==='guest'&&roomPeer){roomSay('Mất kết nối với chủ phòng.');leaveRoom('',true);}});
+   await waitForConnectionOpen(conn);sendControl(conn,{type:'join',name:roomName});
+   await new Promise((resolve,reject)=>{
+    const started=Date.now();
+    const poll=()=>{if(roomJoined)return resolve();if(!roomPeer)return reject(new Error('Phòng đã đóng hoặc đã đủ người.'));if(Date.now()-started>12000)return reject(new Error('Chủ phòng không phản hồi. Hãy kiểm tra lại mã.'));setTimeout(poll,150);};
+    poll();
+   });
+  }catch(e){
+   console.error(e);try{roomPeer?.destroy();}catch(x){}roomPeer=null;roomControl=null;roomRole='';roomJoined=false;roomMembers.clear();renderRoomRoster();
+   if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
+   roomMediaStream=null;$('roomTiles').innerHTML='<div class="empty">Chưa có người trong phòng.</div>';setRoomButtons(false);
+   roomSay('Không tham gia được: '+(e.message||e));
+  }
+ }
+ function leaveRoom(reason='',silent=false){
+  if(!roomPeer&&!roomJoined)return;
+  const wasHost=roomRole==='host';
+  if(wasHost)broadcastHost({type:'room-closed'});else if(roomControl)sendControl(roomControl,{type:'leave'});
+  roomControls.forEach(c=>{try{c.close();}catch(e){}});roomControls.clear();
+  roomCalls.forEach(c=>{try{c.close();}catch(e){}});roomCalls.clear();roomRemoteStreams.clear();
+  try{roomControl?.close();}catch(e){}roomControl=null;
+  try{roomPeer?.destroy();}catch(e){}roomPeer=null;
+  if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
+  roomMediaStream=null;roomRole='';roomJoined=false;roomCode='';roomMuted=false;
+  $('roomCodeBox').classList.remove('show');$('roomCodeText').textContent='—';$('micRoomBtn').textContent='🎙 Tắt micro';
+  $('roomTiles').innerHTML='<div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div>';
+  renderRoomRoster();setRoomButtons(false);
+  if(reason)roomSay(reason);else if(!silent)roomSay('Đã rời phòng. Camera chính vẫn có thể tiếp tục hoạt động.');
+ }
+ async function refreshRoomMedia(){
+  if(!roomPeer||!roomJoined)return;
+  try{
+   await ensureRoomMedia();
+   roomCalls.forEach(c=>{try{c.close();}catch(e){}});roomCalls.clear();roomRemoteStreams.clear();
+   [...roomMembers.values()].filter(m=>m.id!==roomPeer.id).forEach(m=>startRoomCall(m,true));
+   roomSay('Đã cập nhật camera trong phòng.');
+  }catch(e){roomSay('Không cập nhật được camera phòng: '+e.message);}
+ }
+ async function copyRoomText(text){
+  try{await navigator.clipboard.writeText(text);roomSay('Đã sao chép. Gửi cho bạn bè để họ tham gia phòng.');}
+  catch(e){window.prompt('Sao chép nội dung lời mời này:',text);}
+ }
+ $('createRoomBtn').addEventListener('click',createRoom);
+ $('joinRoomBtn').addEventListener('click',joinRoom);
+ $('leaveRoomBtn').addEventListener('click',()=>leaveRoom());
+ $('copyCodeBtn').addEventListener('click',()=>{if(roomCode)copyRoomText(roomCode);});
+ $('copyRoomBtn').addEventListener('click',()=>{const invite=$('copyRoomBtn').dataset.invite||roomCode;if(invite)copyRoomText(invite);});
+ $('micRoomBtn').addEventListener('click',()=>{
+  if(!roomMicStream)return;
+  roomMuted=!roomMuted;roomMicStream.getAudioTracks().forEach(t=>t.enabled=!roomMuted);
+  $('micRoomBtn').textContent=roomMuted?'🔇 Bật micro':'🎙 Tắt micro';
+  roomSay(roomMuted?'Micro đã tắt.':'Micro đã bật.');
+ });
+ const incomingRoomCode=new URLSearchParams(location.search).get('room');
+ if(incomingRoomCode)$('roomCodeInput').value=incomingRoomCode.toUpperCase();
+
  $('filter').addEventListener('change',applyLook);
  ['brightness','contrast','saturation'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'Out').value=$(id).value+'%';applyLook();}));
  $('zoom').addEventListener('input',e=>{pinchZoomActive=false;updateZoom(e.target.value);});
@@ -302,7 +604,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  $('gestureLabelToggle').addEventListener('change',()=>{document.querySelector('.gesture-now').style.display=$('gestureLabelToggle').checked?'block':'none';});
  $('pauseAIToggle').addEventListener('change',()=>{if(freeze){frozenAIAt=0;lastVideoTime=-1;}});
  $('gestureToggle').addEventListener('change',()=>{candidate=null;candidateFrames=0;lastAction='';pinchZoomActive=false;if(!$('gestureToggle').checked){pointerMode=false;$('pointerToggle').checked=false;$('gestureHint').textContent='Bật lại để dùng lệnh cử chỉ.';}});
- window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());});
+ window.addEventListener('beforeunload',()=>{if(roomPeer)leaveRoom('',true);if(stream)stream.getTracks().forEach(t=>t.stop());});
  applyLook();updateZoom(1);document.querySelector('.gesture-now').style.display=$('gestureLabelToggle').checked?'block':'none';listCameras();
 })();
 </script>
