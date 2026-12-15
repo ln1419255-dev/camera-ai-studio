@@ -32,6 +32,49 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
 .room-footer{padding:0 17px 15px;color:#8799b4;font-size:10px;line-height:1.45}
 @media(max-width:600px){.room-form{grid-template-columns:1fr;padding:12px}.room-actions{padding:0 12px 10px}.room-state,.room-code-box{margin-left:12px;margin-right:12px}.room-roster{padding:0 12px 10px}.room-tiles{padding:0 12px 13px;gap:7px}.room-intro,.room-footer{padding-left:12px;padding-right:12px}.room-code{font-size:17px}}
 
+
+/* LASER BATTLE: fully fictional on-screen game effects */
+.screen .laser-reticle{display:none;position:absolute;z-index:3;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:2px solid #9fffe9;border-radius:50%;filter:drop-shadow(0 0 6px #28f6d0);pointer-events:none}
+.screen .laser-reticle:before,.screen .laser-reticle:after{content:"";position:absolute;background:#9fffe9;left:50%;top:50%;transform:translate(-50%,-50%)}
+.screen .laser-reticle:before{width:58px;height:2px}.screen .laser-reticle:after{width:2px;height:58px}
+.screen.room-game-active .laser-reticle{display:block}
+.screen .laser-beam{position:absolute;z-index:2;left:50%;top:50%;width:4px;height:0;transform:translate(-50%,-50%);background:#8effe7;box-shadow:0 0 12px 5px #23f6ca;opacity:0;pointer-events:none;border-radius:50%}
+.screen.laser-firing .laser-beam{animation:laser-shot .22s ease-out}
+.screen .hit-flash{position:absolute;z-index:4;inset:0;background:rgba(255,55,82,0);pointer-events:none}
+.screen .hit-flash.show{animation:laser-hit .42s ease-out}
+@keyframes laser-shot{0%{height:0;opacity:1}45%{height:48%;opacity:1}100%{height:0;opacity:0}}
+@keyframes laser-hit{0%{background:rgba(255,38,65,.55)}100%{background:rgba(255,38,65,0)}}
+.laser-panel{margin:0 17px 15px;padding:13px;border:1px solid #3b566f;border-radius:12px;background:linear-gradient(145deg,#10243a,#111a2b)}
+.laser-title{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:13px;margin-bottom:11px}
+.laser-title span{font-size:10px;font-weight:600;color:var(--mint);text-align:right}
+.laser-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.laser-stat{min-width:0;background:#091525;border:1px solid #2a3c55;border-radius:9px;padding:9px}
+.laser-stat small{display:block;color:var(--muted);font-size:10px}
+.laser-stat b{font-size:20px;line-height:1.4}
+.laser-hp-track{height:7px;background:#28364b;border-radius:9px;overflow:hidden;margin-top:5px}
+.laser-hp-fill{height:100%;width:100%;background:linear-gradient(90deg,#53dba5,#a2ee8b);transition:width .2s}
+.laser-controls{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.laser-controls .field{flex:1 1 180px;min-width:0}
+.laser-controls .field label{display:block;margin-bottom:5px}
+.laser-controls select{min-height:42px}
+.laser-controls button{min-height:42px}
+#fireLaserBtn{background:#155b62;border-color:#52d9d1;color:#eaffff;font-weight:900;letter-spacing:.4px}
+#fireLaserBtn:disabled{opacity:.38}
+#fireLaserBtn:not(:disabled){animation:laser-ready 1.8s ease-in-out infinite}
+@keyframes laser-ready{50%{box-shadow:0 0 0 3px #52d9d122,0 0 14px #52d9d144}}
+.laser-scoreboard{display:grid;gap:6px;margin-top:11px}
+.laser-player-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;background:#0a1627;border:1px solid #293d56;font-size:11px}
+.laser-player-row.me{border-color:#4b8c78}
+.laser-player-row.out{opacity:.55}
+.laser-player-row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.laser-player-row .laser-points{color:#ffcf84;font-weight:800}
+.laser-player-row .laser-player-hp{color:#9de9d1}
+.laser-note{font-size:10px;color:#91a5c2;line-height:1.45;margin:10px 0 0}
+.room-tile.target-selected{outline:2px solid var(--mint);outline-offset:1px;box-shadow:0 0 0 3px #70e3c422}
+.room-tile[role=button]{cursor:pointer}
+.room-tile[role=button]:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(max-width:600px){.laser-panel{margin:0 12px 13px;padding:10px}.laser-controls button{flex:1 1 calc(50% - 6px)}.laser-controls .field{flex:1 1 100%}.laser-title{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -40,7 +83,8 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
 <div class="stack">
 <section class="card">
  <div class="cardhead"><h2>🎥 CAMERA LIVE</h2><span class="muted" id="cameraState" style="font-size:11px">Đang tắt</span></div>
- <div class="camera-pad"><div class="screen" id="screen"><video id="video" autoplay playsinline muted class="video-mirror"></video><canvas id="overlay" class="overlay"></canvas><div class="screen-hud"><span class="hud" id="hudCam">CAM: OFF</span><span class="hud" id="hudAI">AI: WAITING</span><span class="hud" id="hudTime">00:00:00</span></div><div class="placeholder" id="placeholder"><strong>📷 Webcam đang chờ</strong>Nhấn “Bật camera”, cấp quyền truy cập và đợi AI tải mô hình.</div></div>
+ <div class="camera-pad"><div class="screen" id="screen"><video id="video" autoplay playsinline muted class="video-mirror"></video><canvas id="overlay" class="overlay"></canvas>
+<div class="laser-reticle" id="laserReticle" aria-hidden="true"></div><div class="laser-beam" id="laserBeam" aria-hidden="true"></div><div class="hit-flash" id="hitFlash" aria-hidden="true"></div><div class="screen-hud"><span class="hud" id="hudCam">CAM: OFF</span><span class="hud" id="hudAI">AI: WAITING</span><span class="hud" id="hudTime">00:00:00</span></div><div class="placeholder" id="placeholder"><strong>📷 Webcam đang chờ</strong>Nhấn “Bật camera”, cấp quyền truy cập và đợi AI tải mô hình.</div></div>
   <div class="controls"><button class="primary" id="startBtn">▶ Bật camera</button><button id="switchCamBtn" disabled>🔄 Đổi camera</button><button id="stopBtn" disabled>■ Tắt camera</button><button id="snapBtn" disabled>📸 Chụp ảnh</button><button id="recordBtn" disabled>🔴 Quay video</button><button id="freezeBtn" disabled>⏸ Đóng băng</button><button id="fullBtn" disabled>⛶ Toàn màn hình</button></div><div class="controls"><button class="soft" id="timerBtn" disabled>⏱ Chụp hẹn giờ</button><button class="soft" id="burstBtn" disabled>📷 Chụp liên tiếp</button><button class="soft" id="retryBtn" disabled>↻ Tải lại AI</button><button class="soft" id="exportBtn">⬇ Xuất thống kê</button></div>
   <div class="status" id="status">Sẵn sàng. Trên điện thoại hãy mở trang HTTPS bằng Chrome, sau đó cấp quyền camera.</div>
  </div>
@@ -64,6 +108,22 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  <div class="room-state" id="roomStatus" role="status" aria-live="polite">Chưa kết nối. Hãy tạo phòng hoặc nhập mã phòng để tham gia.</div>
  <div class="room-roster" id="roomRoster"></div>
  <div class="room-tiles" id="roomTiles"><div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div></div>
+
+ <div class="laser-panel" id="laserPanel">
+  <div class="laser-title">⚡ LASER BATTLE <span id="laserMatchState">Chưa bắt đầu · chế độ ảo</span></div>
+  <div class="laser-stats">
+   <div class="laser-stat"><small>❤️ MÁU CỦA BẠN</small><b id="laserHp">— / 100</b><div class="laser-hp-track"><div class="laser-hp-fill" id="laserHpFill"></div></div></div>
+   <div class="laser-stat"><small>🏆 ĐIỂM CỦA BẠN</small><b id="laserScore">0</b><small>+10 điểm mỗi lần bắn trúng</small></div>
+  </div>
+  <div class="laser-controls">
+   <div class="field"><label for="laserTarget">🎯 Chọn mục tiêu (có thể chạm ô video)</label><select id="laserTarget" disabled><option value="">Vào phòng để chọn người chơi</option></select></div>
+   <button class="primary" id="startMatchBtn" disabled>▶ Bắt đầu trận</button>
+   <button id="fireLaserBtn" disabled>⚡ BẮN LASER</button>
+   <button class="soft" id="resetMatchBtn" disabled>↻ Đặt lại trận</button>
+  </div>
+  <div class="laser-scoreboard" id="laserScoreboard"><div class="empty">Bảng điểm sẽ hiện khi có người vào phòng.</div></div>
+  <p class="laser-note">Đây là trò chơi laser giả tưởng trên màn hình: mỗi phát trừ 20 HP, người bắn được 10 điểm. Chủ phòng điều khiển trận đấu và xác nhận lượt bắn. Chọn người chơi trong danh sách hoặc chạm ô video của họ; tâm ngắm là hiệu ứng giao diện, chưa định vị mục tiêu 3D trong không gian thật.</p>
+ </div>
  <div class="room-footer">Bản đầu hỗ trợ tối đa 4 người mỗi phòng. Âm thanh và hình ảnh truyền trực tiếp giữa các thiết bị qua kết nối ngang hàng; dịch vụ tín hiệu chỉ giúp các thiết bị tìm thấy nhau. Không lưu video lên máy chủ. Người tạo phòng cần giữ trang mở. Một số mạng có thể chặn kết nối trực tiếp.</div>
 </section>
 
@@ -396,7 +456,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  }
  function addRoomTile(id,name,media,isLocal=false){
   const old=[...$('roomTiles').children].find(el=>el.dataset.peer===id);if(old)old.remove();
-  const tile=document.createElement('div');tile.className='room-tile';tile.dataset.peer=id;
+  const tile=document.createElement('div');tile.className='room-tile';tile.dataset.peer=id;if(!isLocal){tile.setAttribute('role','button');tile.tabIndex=0;tile.setAttribute('aria-label','Chọn '+String(name)+' làm mục tiêu trong Laser Battle');tile.addEventListener('click',()=>chooseLaserTarget(id));tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseLaserTarget(id);}});}
   const v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=isLocal;v.srcObject=media;
   const n=document.createElement('div');n.className='tile-name';n.textContent=isLocal?String(name)+' · Bạn':String(name);
   tile.append(v,n);$('roomTiles').append(tile);
@@ -404,16 +464,151 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
  }
  function removeRoomTile(id){
   const el=[...$('roomTiles').children].find(node=>node.dataset.peer===id);if(el)el.remove();
-  roomRemoteStreams.delete(id);
+  roomRemoteStreams.delete(id);renderLaserUI();
  }
  function renderRoomRoster(){
   const list=$('roomRoster');list.innerHTML='';
   [...roomMembers.values()].forEach(m=>{const el=document.createElement('span');el.className='room-person'+(m.host?' host':'');el.textContent=(m.host?'★ ':'• ')+m.name+(m.id===roomPeer?.id?' (Bạn)':'');list.append(el);});
-  $('roomCount').textContent=roomMembers.size?roomMembers.size+'/'+ROOM_MAX+' người':'Chưa vào phòng';
+  $('roomCount').textContent=roomMembers.size?roomMembers.size+'/'+ROOM_MAX+' người':'Chưa vào phòng';renderLaserUI();
  }
  function sendControl(conn,data){try{if(conn&&conn.open)conn.send(data);}catch(e){console.warn('room control send',e);}}
  function broadcastHost(data,exceptId=''){roomControls.forEach((conn,id)=>{if(id!==exceptId)sendControl(conn,data);});}
- function addMember(m){if(!m||!m.id)return;roomMembers.set(m.id,{id:m.id,name:String(m.name||'Khách').slice(0,18),host:!!m.host});renderRoomRoster();}
+
+ // ===== LASER BATTLE: host-authoritative fictional game state =====
+ let roomGameActive=false,roomMatchPlayerCount=0,selectedLaserTarget='',lastLocalShotAt=0;
+ const roomShotTimes=new Map();
+ const LASER_DAMAGE=20,LASER_POINTS=10,LASER_COOLDOWN=850;
+ function laserClamp(value,min,max){const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):min;}
+ function roomSnapshot(){
+  return {type:'game-state',active:roomGameActive,matchCount:roomMatchPlayerCount,players:[...roomMembers.values()].map(p=>({id:p.id,name:p.name,host:!!p.host,hp:laserClamp(p.hp??100,0,100),score:laserClamp(p.score??0,0,999999),eliminated:!!p.eliminated}))};
+ }
+ function broadcastGameState(){
+  if(roomRole==='host')broadcastHost(roomSnapshot());
+  renderLaserUI();
+ }
+ function applyGameState(data){
+  if(!data||!Array.isArray(data.players))return;
+  roomGameActive=!!data.active;roomMatchPlayerCount=laserClamp(data.matchCount??data.players.length,0,ROOM_MAX);
+  data.players.forEach(p=>{
+   if(!p||!p.id)return;
+   const old=roomMembers.get(p.id)||{id:p.id,name:'Khách',host:false};
+   roomMembers.set(p.id,{...old,id:p.id,name:String(p.name||old.name||'Khách').slice(0,18),host:!!p.host,hp:laserClamp(p.hp,0,100),score:laserClamp(p.score,0,999999),eliminated:!!p.eliminated});
+  });
+  renderRoomRoster();renderLaserUI();
+ }
+ function flashLaser(kind){
+  const screen=$('screen');
+  const cls=kind==='hit'?'hit-flash':'laser-firing';
+  if(kind==='fire'){
+   screen.classList.add('laser-firing');
+   setTimeout(()=>screen.classList.remove('laser-firing'),260);
+  }else{
+   const el=$('hitFlash');el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+   setTimeout(()=>el.classList.remove('show'),460);
+  }
+ }
+ function showLaserEffect(data){
+  if(!data)return;
+  const shooter=roomMembers.get(data.shooterId)?.name||'Người chơi';
+  const target=roomMembers.get(data.targetId)?.name||'đối thủ';
+  if(data.shooterId===roomPeer?.id)flashLaser('fire');
+  if(data.targetId===roomPeer?.id){flashLaser('hit');roomSay('Bạn vừa bị '+shooter+' bắn trúng! -'+LASER_DAMAGE+' HP.');}
+  else if(data.shooterId===roomPeer?.id)roomSay('Bạn đã bắn trúng '+target+'! +'+LASER_POINTS+' điểm.');
+  else roomSay(shooter+' bắn trúng '+target+'!');
+ }
+ function renderLaserUI(){
+  const select=$('laserTarget');if(!select)return;
+  const me=roomMembers.get(roomPeer?.id);
+  const previous=selectedLaserTarget||select.value;
+  select.innerHTML='';
+  const opponents=[...roomMembers.values()].filter(p=>p.id!==roomPeer?.id&&p.hp>0&&!p.eliminated);
+  const blank=document.createElement('option');blank.value='';blank.textContent=opponents.length?'— Chọn người chơi —':'Chưa có đối thủ còn HP';select.append(blank);
+  opponents.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(p.host?' · Chủ phòng':'');select.append(o);});
+  if(opponents.some(p=>p.id===previous))select.value=previous;
+  else select.value=opponents[0]?.id||'';
+  selectedLaserTarget=select.value;
+  const joined=!!roomJoined&&!!roomPeer;
+  $('laserTarget').disabled=!joined||!roomGameActive||!opponents.length;
+  $('laserHp').textContent=me?Math.round(me.hp)+' / 100':'— / 100';
+  $('laserHpFill').style.width=(me?laserClamp(me.hp,0,100):0)+'%';
+  $('laserHpFill').style.background=me&&me.hp<=30?'linear-gradient(90deg,#ff697c,#ffb078)':'linear-gradient(90deg,#53dba5,#a2ee8b)';
+  $('laserScore').textContent=me?String(me.score||0):'0';
+  $('laserMatchState').textContent=!joined?'Chưa vào phòng':roomGameActive?'● ĐANG CHIẾN ĐẤU':'Đang chờ chủ phòng bắt đầu';
+  $('startMatchBtn').disabled=!(joined&&roomRole==='host'&&roomMembers.size>=2&&!roomGameActive);
+  $('resetMatchBtn').disabled=!(joined&&roomRole==='host');
+  $('startMatchBtn').textContent=roomGameActive?'Đang diễn ra':'▶ Bắt đầu trận';
+  $('fireLaserBtn').disabled=!(joined&&roomGameActive&&me&&me.hp>0&&!me.eliminated&&!!selectedLaserTarget);
+  $('fireLaserBtn').textContent=me&&(me.hp<=0||me.eliminated)?'ĐÃ BỊ LOẠI':'⚡ BẮN LASER';
+  const board=$('laserScoreboard');board.replaceChildren();
+  const players=[...roomMembers.values()].sort((a,b)=>(b.score||0)-(a.score||0)||b.hp-a.hp);
+  if(!players.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Bảng điểm sẽ hiện khi có người vào phòng.';board.append(empty);}
+  players.forEach(p=>{
+   const row=document.createElement('div');row.className='laser-player-row'+(p.id===roomPeer?.id?' me':'')+((p.eliminated||p.hp<=0)?' out':'');
+   const name=document.createElement('strong');name.textContent=(p.host?'★ ':'')+p.name+(p.id===roomPeer?.id?' · Bạn':'')+((p.eliminated||p.hp<=0)?' · Hết HP':'');
+   const hp=document.createElement('span');hp.className='laser-player-hp';hp.textContent=Math.round(p.hp??100)+' HP';
+   const pts=document.createElement('span');pts.className='laser-points';pts.textContent=(p.score||0)+' điểm';
+   row.append(name,hp,pts);board.append(row);
+  });
+  [...$('roomTiles').children].forEach(tile=>tile.classList.toggle('target-selected',tile.dataset.peer===selectedLaserTarget));
+  $('screen').classList.toggle('room-game-active',joined&&roomGameActive);
+ }
+ function chooseLaserTarget(id){
+  if(!id||id===roomPeer?.id)return;
+  const p=roomMembers.get(id);if(!p||p.hp<=0||p.eliminated)return;
+  selectedLaserTarget=id;renderLaserUI();
+ }
+ function startLaserMatch(){
+  if(roomRole!=='host'||!roomJoined)return;
+  if(roomMembers.size<2){roomSay('Cần ít nhất 2 người trong phòng để bắt đầu Laser Battle.');return;}
+  roomMembers.forEach(p=>{p.hp=100;p.score=0;p.eliminated=false;});
+  roomShotTimes.clear();roomMatchPlayerCount=roomMembers.size;roomGameActive=true;
+  broadcastGameState();broadcastHost({type:'game-message',text:'Chủ phòng đã bắt đầu Laser Battle! Mỗi phát trừ 20 HP.'});
+  roomSay('Laser Battle bắt đầu! Chọn mục tiêu rồi bắn laser ảo.');
+ }
+ function resetLaserMatch(){
+  if(roomRole!=='host'||!roomJoined)return;
+  roomMembers.forEach(p=>{p.hp=100;p.score=0;p.eliminated=false;});
+  roomShotTimes.clear();roomGameActive=false;roomMatchPlayerCount=roomMembers.size;
+  broadcastGameState();broadcastHost({type:'game-message',text:'Chủ phòng đã đặt lại trận đấu. HP đã hồi đầy.'});
+  roomSay('Đã đặt lại trận. Chủ phòng có thể bắt đầu lượt mới.');
+ }
+ function processHostLaserShot(shooterId,targetId){
+  if(roomRole!=='host'||!roomGameActive)return;
+  const shooter=roomMembers.get(shooterId),target=roomMembers.get(targetId);
+  if(!shooter||!target||shooterId===targetId||shooter.hp<=0||target.hp<=0||shooter.eliminated||target.eliminated)return;
+  const now=Date.now(),last=roomShotTimes.get(shooterId)||0;
+  if(now-last<LASER_COOLDOWN)return;
+  roomShotTimes.set(shooterId,now);
+  target.hp=Math.max(0,target.hp-LASER_DAMAGE);shooter.score=(shooter.score||0)+LASER_POINTS;
+  if(target.hp===0)target.eliminated=true;
+  const effect={type:'game-effect',shooterId,targetId,damage:LASER_DAMAGE,points:LASER_POINTS};
+  showLaserEffect(effect);broadcastHost(effect);
+  const alive=[...roomMembers.values()].filter(p=>p.hp>0&&!p.eliminated);
+  if(roomMatchPlayerCount>=2&&alive.length<=1){
+   roomGameActive=false;
+   const winner=alive[0];
+   broadcastHost({type:'game-message',text:winner?'🏆 '+winner.name+' chiến thắng Laser Battle!':'Trận đấu đã kết thúc.'});
+   roomSay(winner?'🏆 '+winner.name+' chiến thắng Laser Battle!':'Trận đấu đã kết thúc.');
+  }
+  broadcastGameState();
+ }
+ function fireLaser(){
+  if(!roomGameActive||!roomJoined||!roomPeer)return;
+  const me=roomMembers.get(roomPeer.id),targetId=$('laserTarget').value;
+  if(!me||me.hp<=0||me.eliminated){roomSay('Bạn đã hết HP. Hãy chờ chủ phòng đặt lại trận.');return;}
+  if(!targetId){roomSay('Hãy chọn một đối thủ trước khi bắn.');return;}
+  const now=Date.now();if(now-lastLocalShotAt<LASER_COOLDOWN)return;lastLocalShotAt=now;
+  flashLaser('fire');
+  if(roomRole==='host')processHostLaserShot(roomPeer.id,targetId);
+  else sendControl(roomControl,{type:'shoot',targetId});
+ }
+ $('laserTarget').addEventListener('change',e=>{selectedLaserTarget=e.target.value;renderLaserUI();});
+ $('startMatchBtn').addEventListener('click',startLaserMatch);
+ $('resetMatchBtn').addEventListener('click',resetLaserMatch);
+ $('fireLaserBtn').addEventListener('click',fireLaser);
+ $('fireLaserBtn').addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();fireLaser();}});
+
+ function addMember(m){if(!m||!m.id)return;const old=roomMembers.get(m.id)||{};roomMembers.set(m.id,{...old,id:m.id,name:String(m.name||old.name||'Khách').slice(0,18),host:!!m.host,hp:laserClamp(m.hp??old.hp??100,0,100),score:laserClamp(m.score??old.score??0,0,999999),eliminated:!!(m.eliminated??old.eliminated)});renderRoomRoster();renderLaserUI();}
  function startRoomCall(member,force=false){
   if(!roomPeer||!roomMediaStream||!member?.id||member.id===roomPeer.id)return;
   if(!force&&roomPeer.id.localeCompare(member.id)>=0)return;
@@ -443,11 +638,12 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
     if(roomMembers.size>=ROOM_MAX&&!roomMembers.has(conn.peer)){sendControl(conn,{type:'room-full'});conn.close();return;}
     const member={id:conn.peer,name:String(data.name||'Khách').slice(0,18),host:false};
     addMember(member);
-    sendControl(conn,{type:'welcome',members:[...roomMembers.values()],hostId:roomPeer.id,roomCode});
-    broadcastHost({type:'member-joined',member},conn.peer);
+    sendControl(conn,{type:'welcome',members:[...roomMembers.values()],hostId:roomPeer.id,roomCode,gameActive:roomGameActive,matchCount:roomMatchPlayerCount});
+    broadcastHost({type:'member-joined',member},conn.peer);broadcastGameState();
     if(roomPeer.id.localeCompare(member.id)<0)startRoomCall(member);
     roomSay(roomMembers.size+'/'+ROOM_MAX+' người trong phòng. Đã có người tham gia.');
-   }else if(data.type==='leave'){removeRoomMember(conn.peer);}
+   }else if(data.type==='shoot'){processHostLaserShot(conn.peer,String(data.targetId||''));}
+   else if(data.type==='leave'){removeRoomMember(conn.peer);}
   });
   conn.on('close',()=>removeRoomMember(conn.peer));
   conn.on('error',()=>removeRoomMember(conn.peer));
@@ -457,7 +653,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   roomMembers.delete(id);roomControls.delete(id);
   const call=roomCalls.get(id);if(call){try{call.close();}catch(e){}roomCalls.delete(id);}
   removeRoomTile(id);renderRoomRoster();
-  if(roomRole==='host')broadcastHost({type:'member-left',id});
+  if(roomRole==='host'){broadcastHost({type:'member-left',id});broadcastGameState();}else renderLaserUI();
  }
  function configureRoomPeer(p){
   p.on('connection',conn=>{if(roomRole==='host')handleHostConnection(conn);});
@@ -489,7 +685,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   try{
    roomName=cleanRoomName();$('roomName').value=roomName;
    await ensureRoomMedia();await loadPeerLibrary();
-   roomRole='host';roomSay('Đang tạo phòng riêng…');
+   roomRole='host';roomGameActive=false;roomMatchPlayerCount=0;roomShotTimes.clear();roomSay('Đang tạo phòng riêng…');
    let opened=false,lastError=null;
    for(let attempt=0;attempt<4&&!opened;attempt++){
     roomCode=makeRoomCode();
@@ -498,7 +694,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
     catch(e){lastError=e;try{p.destroy();}catch(x){}roomPeer=null;if(e.type!=='unavailable-id')throw e;}
    }
    if(!opened)throw lastError||new Error('Không tạo được mã phòng.');
-   roomMembers.clear();addMember({id:roomPeer.id,name:roomName,host:true});roomJoined=true;
+   roomMembers.clear();addMember({id:roomPeer.id,name:roomName,host:true});roomJoined=true;renderLaserUI();
    $('roomCodeInput').value=roomCode;$('roomCodeText').textContent=roomCode;$('roomCodeBox').classList.add('show');
    setRoomButtons(true);roomSay('Phòng đã sẵn sàng. Gửi mã hoặc liên kết mời cho bạn bè.');
    const u=new URL(location.href);u.searchParams.set('room',roomCode);$('copyRoomBtn').dataset.invite=u.toString();
@@ -522,7 +718,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
    conn.on('data',data=>{
     if(!data||typeof data!=='object')return;
     if(data.type==='welcome'){
-     roomMembers.clear();(data.members||[]).forEach(addMember);roomJoined=true;
+     roomMembers.clear();(data.members||[]).forEach(addMember);roomGameActive=!!data.gameActive;roomMatchPlayerCount=laserClamp(data.matchCount??roomMembers.size,0,ROOM_MAX);roomJoined=true;
      $('roomCodeText').textContent=code;$('roomCodeBox').classList.add('show');setRoomButtons(true);
      const u=new URL(location.href);u.searchParams.set('room',code);$('copyRoomBtn').dataset.invite=u.toString();
      [...roomMembers.values()].forEach(m=>startRoomCall(m));
@@ -533,6 +729,12 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
      const old=roomMembers.get(data.id);removeRoomMember(data.id);roomSay((old?.name||'Một thành viên')+' đã rời phòng.');
     }else if(data.type==='room-full'){
      roomSay('Phòng đã đủ người. Hãy xin mã của một phòng khác.');leaveRoom('',true);
+    }else if(data.type==='game-state'){
+     applyGameState(data);
+    }else if(data.type==='game-effect'){
+     showLaserEffect(data);
+    }else if(data.type==='game-message'){
+     roomSay(String(data.text||'Trạng thái trận đấu đã thay đổi.'));
     }else if(data.type==='room-closed'){
      roomSay('Chủ phòng đã đóng phòng.');leaveRoom('',true);
     }
@@ -547,7 +749,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   }catch(e){
    console.error(e);try{roomPeer?.destroy();}catch(x){}roomPeer=null;roomControl=null;roomRole='';roomJoined=false;roomMembers.clear();renderRoomRoster();
    if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
-   roomMediaStream=null;$('roomTiles').innerHTML='<div class="empty">Chưa có người trong phòng.</div>';setRoomButtons(false);
+   roomMediaStream=null;$('roomTiles').innerHTML='<div class="empty">Chưa có người trong phòng.</div>';roomGameActive=false;roomMatchPlayerCount=0;roomShotTimes.clear();selectedLaserTarget='';setRoomButtons(false);renderLaserUI();
    roomSay('Không tham gia được: '+(e.message||e));
   }
  }
@@ -562,7 +764,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
   roomMediaStream=null;roomRole='';roomJoined=false;roomCode='';roomMuted=false;
   $('roomCodeBox').classList.remove('show');$('roomCodeText').textContent='—';$('micRoomBtn').textContent='🎙 Tắt micro';
-  $('roomTiles').innerHTML='<div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div>';
+  $('roomTiles').innerHTML='<div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div>';roomGameActive=false;roomMatchPlayerCount=0;roomShotTimes.clear();selectedLaserTarget='';renderLaserUI();
   renderRoomRoster();setRoomButtons(false);
   if(reason)roomSay(reason);else if(!silent)roomSay('Đã rời phòng. Camera chính vẫn có thể tiếp tục hoạt động.');
  }
