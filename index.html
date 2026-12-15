@@ -719,7 +719,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
     if(!data||typeof data!=='object')return;
     if(data.type==='welcome'){
      roomMembers.clear();(data.members||[]).forEach(addMember);roomGameActive=!!data.gameActive;roomMatchPlayerCount=laserClamp(data.matchCount??roomMembers.size,0,ROOM_MAX);roomJoined=true;
-     $('roomCodeText').textContent=code;$('roomCodeBox').classList.add('show');setRoomButtons(true);
+     $('roomCodeText').textContent=code;$('roomCodeBox').classList.add('show');setRoomButtons(true);renderLaserUI();
      const u=new URL(location.href);u.searchParams.set('room',code);$('copyRoomBtn').dataset.invite=u.toString();
      [...roomMembers.values()].forEach(m=>startRoomCall(m));
      roomSay('Đã vào phòng '+code+'. Có '+roomMembers.size+'/'+ROOM_MAX+' người.');
@@ -764,7 +764,7 @@ main{max-width:1440px;margin:22px auto;padding:0 18px 34px;display:grid;grid-tem
   if(roomMicStream){roomMicStream.getTracks().forEach(t=>t.stop());roomMicStream=null;}
   roomMediaStream=null;roomRole='';roomJoined=false;roomCode='';roomMuted=false;
   $('roomCodeBox').classList.remove('show');$('roomCodeText').textContent='—';$('micRoomBtn').textContent='🎙 Tắt micro';
-  $('roomTiles').innerHTML='<div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div>';roomGameActive=false;roomMatchPlayerCount=0;roomShotTimes.clear();selectedLaserTarget='';renderLaserUI();
+  $('roomTiles').innerHTML='<div class="empty">Video của các thành viên sẽ xuất hiện tại đây khi mọi người tham gia.</div>';roomMembers.clear();roomGameActive=false;roomMatchPlayerCount=0;roomShotTimes.clear();selectedLaserTarget='';renderLaserUI();
   renderRoomRoster();setRoomButtons(false);
   if(reason)roomSay(reason);else if(!silent)roomSay('Đã rời phòng. Camera chính vẫn có thể tiếp tục hoạt động.');
  }
